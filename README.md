@@ -11,11 +11,17 @@
 - Поместить файл `flight_data_2018_2024.csv` в папку `data/`.
 
 ### 2. Забилдить и поднять сервисы
+```
 docker compose build
 docker compose up -d
+```
 
 ### 3. Выполнить слои пайпа
-docker compose run --rm app -m src.bronze   # загрузка CSV в Delta (батчи по годам)
+```
+docker compose run --rm app -m src.bronze   # загрузка CSV в Delta 
 docker compose run --rm app -m src.silver   # очистка, обогащение, партиции, MERGE
 docker compose run --rm app -m src.gold     # аналитическая и ML-витрины
-docker compose run --rm app -m src.ml_final # обучение + MLflow (сравнение моделей)
+docker compose run --rm app -m src.ml_test  
+docker compose run --rm app -m src.ml_train 
+docker compose run --rm app -m src.ml_final 
+```
